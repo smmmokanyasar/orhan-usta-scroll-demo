@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lezzetçi Orhan Usta | Odun Ateşinde Döner (Kaydırmalı Demo)</title>
+  <meta name="description" content="Odun ateşinde ağır ağır pişen yaprak döner. Lezzetçi Orhan Usta, Bursa: Çiftehavuzlar ve Dikkaldırım.">
+  <meta name="theme-color" content="#1E1511">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header class="ust">
+    <a class="ust__logo" href="#basla" aria-label="Lezzetçi Orhan Usta, başa dön">
+      <img src="assets/logo-beyaz.png" alt="Lezzetçi Orhan Usta logosu" width="44" height="44">
+      <span>Lezzetçi Orhan Usta</span>
+    </a>
+    <a class="ust__ara" href="tel:+905394990881">Hemen Ara</a>
+  </header>
+
+  <main id="basla">
+    <!-- Giriş -->
+    <section class="giris">
+      <p class="etiket">Bursa · 2011'den beri</p>
+      <h1>Odun ateşinde<br><em>ağır ağır</em> pişer.</h1>
+      <p class="giris__alt">Aşağı kaydırın; ateşten tezgâha bir dönerin yolculuğunu izleyin.</p>
+      <div class="kaydir" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- Kaydırmayla oynayan video -->
+    <section class="sahne" id="sahne" aria-label="Dönerin hikâyesi: ateş, kesim, tezgâh">
+      <div class="sahne__sabit">
+        <div class="sahne__cerceve">
+          <canvas id="video-tuval" aria-hidden="true"></canvas>
+          <img class="sahne__poster" src="assets/poster.jpg" alt="Odun ateşinin önünde pişen yaprak et döner" width="432" height="768">
+          <div class="sahne__yukleniyor" id="yukleniyor"><span></span></div>
+        </div>
+
+        <div class="bolumler">
+          <article class="bolum" data-bolum="0">
+            <p class="bolum__no">01 — Ateş</p>
+            <h2>Gerçek odun, gerçek köz.</h2>
+            <p>Dönerimiz gazla değil, odun ateşinde pişer. Dışı nar gibi kızarır, içi suyunu korur.</p>
+          </article>
+          <article class="bolum" data-bolum="1">
+            <p class="bolum__no">02 — Altın kesim</p>
+            <h2>Ustanın bıçağı, sabrın karşılığı.</h2>
+            <p>%100 dana yaprak döner, kızaran her katmanda ince ince kesilir. Acele yok, ezbere de yok.</p>
+          </article>
+          <article class="bolum" data-bolum="2">
+            <p class="bolum__no">03 — Tezgâh</p>
+            <h2>Sıcak sıcak, tabağınıza.</h2>
+            <p>Kesilen döner beklemeden servis edilir. Dürüm, ekmek arası ya da porsiyon; tercih sizin.</p>
+          </article>
+        </div>
+
+        <div class="ilerleme" aria-hidden="true">
+          <span class="ilerleme__dolu" id="ilerleme"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ara geçiş -->
+    <section class="ara">
+      <p class="etiket">Ve sonra</p>
+      <h2>Tezgâhtan <em>dürüme.</em></h2>
+    </section>
+
+    <!-- 3D dürüm hazırlama -->
+    <section class="sahne sahne--durum" id="durum" aria-label="Dürüm hazırlanışı: lavaş, döner, sarma, servis">
+      <div class="sahne__sabit">
+        <canvas class="durum__tuval" id="durum-tuval" aria-hidden="true"></canvas>
+
+        <div class="bolumler">
+          <article class="bolum" data-bolum="0">
+            <p class="bolum__no">04 — Lavaş</p>
+            <h2>İnce lavaş, bol döner.</h2>
+            <p>Taze lavaşın üstüne, ateşten yeni inmiş döner cömertçe serilir.</p>
+          </article>
+          <article class="bolum" data-bolum="1">
+            <p class="bolum__no">05 — Sarma</p>
+            <h2>Bir ucu içe, sonra sıkıca.</h2>
+            <p>Usta kâğıda girecek ucu katlar, sonra tek hamlede sarar. Dürüm dağılmaz, son lokmaya kadar sıcak kalır.</p>
+          </article>
+          <article class="bolum" data-bolum="2">
+            <p class="bolum__no">06 — Servis</p>
+            <h2>Kâğıdına sarılı, elinize.</h2>
+            <p>Beklemeden, sıcak sıcak. İster burada, ister yolda.</p>
+          </article>
+        </div>
+
+        <div class="ilerleme" aria-hidden="true">
+          <span class="ilerleme__dolu" id="durum-ilerleme"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kapanış -->
+    <section class="kapanis">
+      <h2>Bu lezzeti yerinde deneyin.</h2>
+      <div class="subeler">
+        <div>
+          <h3>Çiftehavuzlar</h3>
+          <p>Etibank Cd., Osmangazi / Bursa</p>
+        </div>
+        <div>
+          <h3>Dikkaldırım</h3>
+          <p>Bent Cd. No:9, Osmangazi / Bursa</p>
+        </div>
+      </div>
+      <p class="kapanis__not">Pazar günleri kapalıyız.</p>
+      <div class="kapanis__butonlar">
+        <a class="buton buton--sari" href="tel:+905394990881">Hemen Ara · 0539 499 08 81</a>
+        <a class="buton" href="https://maps.app.goo.gl/E8PFiaiCXdYj6SLX8" target="_blank" rel="noopener">Yol Tarifi</a>
+      </div>
+      <p class="demo-notu">Bu sayfa “kaydırmayla oynayan video” ve “3D sahne” teknikleri için hazırlanmış bir demodur (Demo 2).</p>
+    </section>
+  </main>
+
+  <script src="js/scroll-video.js" defer></script>
+  <script type="module" src="js/durum-bolum.js"></script>
+</body>
+</html>
